@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Máy Tính Lợi Nhuận Trade</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .box {
+      background: #111827;
+      padding: 28px;
+      border-radius: 18px;
+      width: 360px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    }
+    h1 { font-size: 24px; margin-bottom: 8px; }
+    p { color: #cbd5e1; font-size: 14px; }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 12px;
+      border-radius: 10px;
+      border: none;
+      font-size: 16px;
+    }
+    button {
+      background: #22c55e;
+      color: #052e16;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 18px;
+      font-size: 22px;
+      font-weight: bold;
+      color: #22c55e;
+    }
+    .cta {
+      display: block;
+      margin-top: 18px;
+      text-align: center;
+      color: #38bdf8;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Máy Tính Lợi Nhuận Trade</h1>
+    <p>Nhập số lot và số pip/giá để tính lợi nhuận ước tính.</p>
+
+    <input id="lot" type="number" placeholder="Số lot, ví dụ: 0.1" />
+    <input id="pip" type="number" placeholder="Số pip/giá, ví dụ: 50" />
+    <input id="value" type="number" placeholder="Giá trị 1 pip/1 lot, ví dụ: 10" />
+
+    <button onclick="calculate()">Tính lợi nhuận</button>
+
+    <div class="result" id="result">Kết quả: 0 USD</div>
+
+    <a class="cta" href="https://t.me/tcazglobal" target="_blank">
+      Nhận BOT trade miễn phí tại Telegram
+    </a>
+  </div>
+
+  <script>
+    function calculate() {
+      const lot = Number(document.getElementById("lot").value);
+      const pip = Number(document.getElementById("pip").value);
+      const value = Number(document.getElementById("value").value);
+
+      const profit = lot * pip * value;
+
+      document.getElementById("result").innerText =
+        "Kết quả: " + profit.toFixed(2) + " USD";
+    }
+  </script>
+</body>
+</html>
